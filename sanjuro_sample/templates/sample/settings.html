@@ -1,0 +1,47 @@
+{#- Sample (admins): its sidebar item, and the gear on Plugins › Manage. Every size: one column of
+    panels; on a phone the switch stays beside its text, which wraps. -#}
+{% extends "layout.html" %}
+{% from "_macros.html" import csrf, page_head %}
+
+{% block title %}Sample{% endblock %}
+
+{% block main %}
+  <main class="library adm pl">
+    {{ page_head("Sample", "A plugin that does next to nothing, for trying plugins out.") }}
+
+    <section class="adm-panel" aria-labelledby="sample-status-h">
+      <h2 id="sample-status-h">Greetings</h2>
+      <p class="adm-sub">{{ status }} Each save adds one, here and to <code>{{ file }}</code>.</p>
+      {% if latest %}
+        <ul class="bk-list">
+          {% for greeting in latest %}<li>{{ greeting.id }}. {{ greeting.text }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+
+    <form method="post" class="cap-settings" data-autosave>
+      {{ csrf() }}
+      <section class="adm-panel cap-switch-row" aria-labelledby="sample-wave-h">
+        <div>
+          <h2 id="sample-wave-h">Wave</h2>
+          <p class="adm-sub" id="sample-wave-d">Adds a wave to each greeting.</p>
+        </div>
+        <input type="checkbox" class="cap-switch" role="switch" name="wave" value="1"{% if settings.wave %} checked{% endif %} aria-labelledby="sample-wave-h" aria-describedby="sample-wave-d">
+      </section>
+      <section class="adm-panel" aria-labelledby="sample-say-h">
+        <h2 id="sample-say-h">What it says</h2>
+        <div class="cap-field">
+          <label for="sample-greeting">Greeting</label>
+          <input class="inp" id="sample-greeting" name="greeting" value="{{ settings.greeting }}" maxlength="200" aria-describedby="sample-greeting-d">
+          <p class="cap-muted" id="sample-greeting-d">Up to 80 characters. Empty is refused.</p>
+        </div>
+        <div class="cap-field">
+          <label for="sample-times">Times</label>
+          <input class="inp" id="sample-times" name="times" value="{{ settings.times }}" inputmode="numeric" aria-describedby="sample-times-d">
+          <p class="cap-muted" id="sample-times-d">A whole number from 1 to {{ max_times }}. Anything else is refused, and the rest still saves.</p>
+        </div>
+      </section>
+      <noscript><div class="admin-end"><button type="submit" class="md-btn primary">Save</button></div></noscript>
+    </form>
+  </main>
+{% endblock %}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanjuro-sample-plugin"
+dynamic = ["version"]
+description = "A Sanjuro plugin that does next to nothing, for trying plugins out"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+# None: it runs inside Sanjuro, which brings Flask and SQLAlchemy.
+dependencies = []
+
+# How Sanjuro finds it: the name must be the plugin's.
+[project.entry-points."sanjuro.plugins"]
+sample = "sanjuro_sample:PLUGIN"
+
+[tool.setuptools]
+packages = ["sanjuro_sample"]
+
+[tool.setuptools.package-data]
+sanjuro_sample = ["migrations/*.py", "templates/sample/*.html"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sanjuro_sample.VERSION"}
+
+# As Sanjuro's: mistakes, not style.
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

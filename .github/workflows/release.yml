@@ -1,0 +1,25 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 publishes a release with sample-1.0.0.zip attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make the release's file
+        run: python tools/package.py "$GITHUB_REF_NAME"
+      # The file is attached as the release is made, so it works with immutable releases.
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

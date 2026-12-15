@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the wheel
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+      - name: The wheel has the migrations, the template and the entry point
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          names = zipfile.ZipFile(glob.glob("dist/*.whl")[0]).namelist()
+          for wanted in ("sanjuro_sample/migrations/sample_0001_greetings.py", "sanjuro_sample/templates/sample/settings.html"):
+              assert wanted in names, wanted
+          points = next(n for n in names if n.endswith("entry_points.txt"))
+          print(zipfile.ZipFile(glob.glob("dist/*.whl")[0]).read(points).decode())
+          PY
+      - name: Make the release's file
+        run: python tools/package.py
