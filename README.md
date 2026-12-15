@@ -14,11 +14,11 @@ Install it into Sanjuro's own environment, then restart Sanjuro. It shows on **M
 
 ```
 cd path/to/sanjuro
-.venv/bin/pip install git+ssh://git@github.com/SanjuroTV/sanjuro-sample-plugin.git
+.venv/bin/pip install git+ssh://git@github.com/SanjuroTV/plugin-sample.git
 bin/dev run
 ```
 
-`.venv/bin/pip uninstall sanjuro-sample-plugin` takes it away again. Uninstall it in **Manage** first, so its table
+`.venv/bin/pip uninstall sanjuro-plugin-sample` takes it away again. Uninstall it in **Manage** first, so its table
 and folder go too.
 
 Sanjuro finds it through its `sanjuro.plugins` entry point (`pyproject.toml`), named `sample`, which must be the

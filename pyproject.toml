@@ -3,7 +3,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sanjuro-sample-plugin"
+# Sanjuro in the name, because pip shares one namespace with every other Python package.
+name = "sanjuro-plugin-sample"
 dynamic = ["version"]
 description = "A Sanjuro plugin that does next to nothing, for trying plugins out"
 readme = "README.md"
