@@ -21,7 +21,7 @@ sample = "sanjuro_sample:PLUGIN"
 packages = ["sanjuro_sample"]
 
 [tool.setuptools.package-data]
-sanjuro_sample = ["migrations/*.py", "templates/sample/*.html"]
+sanjuro_sample = ["migrations/*.py", "templates/sample/*.html", "static/css/*.css"]
 
 [tool.setuptools.dynamic]
 version = {attr = "sanjuro_sample.VERSION"}

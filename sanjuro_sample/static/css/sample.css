@@ -1,0 +1,2 @@
+/* The sample plugin's own classes: each starts with its name. Everything else is Sanjuro's. */
+.sample-greetings { color: var(--adm-muted); }

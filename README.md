@@ -10,39 +10,37 @@ write one.
 
 ## Trying it
 
-Install it into Sanjuro's own environment, then restart Sanjuro. It shows on **Manage**, ready to install there.
+From its checkout, for working on it. It shows on **Manage**, ready to install there:
 
 ```
 cd path/to/sanjuro
-.venv/bin/pip install git+ssh://git@github.com/SanjuroTV/plugin-sample.git
-bin/dev run
+SANJURO_PLUGIN_PATH=path/to/plugin-sample bin/dev run
 ```
 
-`.venv/bin/pip uninstall sanjuro-plugin-sample` takes it away again. Uninstall it in **Manage** first, so its table
-and folder go too.
+As a server gets it, from its file. A running server loads it at once; otherwise start Sanjuro again:
 
-Sanjuro finds it through its `sanjuro.plugins` entry point (`pyproject.toml`), named `sample`, which must be the
-plugin's name.
+```
+bin/dev flask plugins pack path/to/plugin-sample
+bin/dev flask plugins install dist/sample-1.0.0.zip
+```
 
 ## What's here
 
 | Path | What it is |
 |---|---|
 | `sanjuro_sample/__init__.py` | The plugin: its manifest (`PLUGIN`), table, settings page and status line. |
-| `sanjuro_sample/migrations/` | Its Alembic branch, labelled `sample`: makes and drops its table. |
+| `sanjuro_sample/migrations/` | Its migrations: they make and drop its table. |
 | `sanjuro_sample/templates/sample/` | Its settings page, which extends Sanjuro's layout. |
-| `tools/package.py` | Makes `dist/sample-<version>.zip`, the file a release carries. |
+| `sanjuro_sample/static/css/sample.css` | Its stylesheet, for its own classes, which start with `sample-`. |
 
 ## Releasing
 
 1. Change `VERSION` in `sanjuro_sample/__init__.py`, and commit.
 2. Tag the commit `v` and the version (`v1.0.1`), and push the tag.
 
-The **Release** workflow checks the tag against `VERSION`, makes `sample-<version>.zip` and publishes the release
-with it attached. Turn on immutable releases in the repository's settings first.
-
-Sanjuro can't install plugins from a release yet. The file is laid out the way it will: the package at the top.
-When Sanjuro has its manifest file (`plugin.json`), `tools/package.py` will add it.
+The **Release** workflow checks the tag against `VERSION`, makes `sample-<version>.zip` with Sanjuro's own
+`flask plugins pack`, and publishes the release with it attached. Turn on immutable releases in the repository's settings
+first.
 
 ## Licence
 

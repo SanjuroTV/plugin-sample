@@ -13,13 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: plugin
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: SanjuroTV/Sanjuro
+          path: server
+      - name: Install Sanjuro
+        run: pip install -e ./server
       - name: Make the release's file
-        run: python tools/package.py "$GITHUB_REF_NAME"
+        run: flask --app sanjuro plugins pack plugin --tag "$GITHUB_REF_NAME"
+        env:
+          SANJURO_SECRET_KEY: not-a-server
       # The file is attached as the release is made, so it works with immutable releases.
       - name: Publish the release
         run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

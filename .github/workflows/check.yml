@@ -12,20 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: plugin
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build the wheel
-        run: python -m pip wheel . --no-deps --wheel-dir dist
-      - name: The wheel has the migrations, the template and the entry point
-        run: |
-          python - <<'PY'
-          import glob, zipfile
-          names = zipfile.ZipFile(glob.glob("dist/*.whl")[0]).namelist()
-          for wanted in ("sanjuro_sample/migrations/sample_0001_greetings.py", "sanjuro_sample/templates/sample/settings.html"):
-              assert wanted in names, wanted
-          points = next(n for n in names if n.endswith("entry_points.txt"))
-          print(zipfile.ZipFile(glob.glob("dist/*.whl")[0]).read(points).decode())
-          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: SanjuroTV/Sanjuro
+          path: server
+      - name: Install Sanjuro
+        run: pip install -e ./server
+      # Checks its files, then installs and uninstalls it in an empty library.
       - name: Make the release's file
-        run: python tools/package.py
+        run: flask --app sanjuro plugins pack plugin
+        env:
+          SANJURO_SECRET_KEY: not-a-server

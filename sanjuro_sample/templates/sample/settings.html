@@ -13,7 +13,7 @@
       <h2 id="sample-status-h">Greetings</h2>
       <p class="adm-sub">{{ status }} Each save adds one, here and to <code>{{ file }}</code>.</p>
       {% if latest %}
-        <ul class="bk-list">
+        <ul class="bk-list sample-greetings">
           {% for greeting in latest %}<li>{{ greeting.id }}. {{ greeting.text }}</li>{% endfor %}
         </ul>
       {% endif %}
