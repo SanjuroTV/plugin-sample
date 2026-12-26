@@ -11,16 +11,21 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: plugin
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: SanjuroTV/Sanjuro
           path: server
+      - name: The rules are the same as Sanjuro's
+        run: |
+          for file in rules/{commit-messages,no-private-links,no-real-hosts,no-named-products-in-plans}.mdc skills/commit-messages/SKILL.md; do
+            cmp "plugin/.cursor/$file" "server/.cursor/$file"
+          done
       - name: Install Sanjuro
         run: pip install -e ./server
       # Checks its files, then installs and uninstalls it in an empty library.

@@ -33,6 +33,9 @@ bin/dev flask plugins install dist/sample-1.0.0.zip
 | `sanjuro_sample/templates/sample/` | Its settings page, which extends Sanjuro's layout. |
 | `sanjuro_sample/static/css/sample.css` | Its stylesheet, for its own classes, which start with `sample-`. |
 
+`AGENTS.md`, `.cursor/` and the step in the **Check** workflow that compares its rules with Sanjuro's are for Sanjuro's own
+repositories. Leave them out of a plugin you start from this one.
+
 ## Releasing
 
 1. Change `VERSION` in `sanjuro_sample/__init__.py`, and commit.
